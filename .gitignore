@@ -1,0 +1,26 @@
+# === Python ignores ===
+__pycache__/
+*.pyc
+.venv/
+env/
+venv/
+
+# === C++ / Visual Studio / Qt ignores ===
+*.user
+*.aps
+*.suo
+*.userosscache
+*.sln.docstates
+.vs/
+GeneratedFiles/
+x64/
+Debug/
+Release/
+build*/
+
+.idea/
+.vscode/
+
+# === OS ignores ===
+.DS_Store
+Thumbs.db

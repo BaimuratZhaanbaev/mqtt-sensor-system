@@ -1,0 +1,18 @@
+services:
+  mqtt_broker:
+    image: eclipse-mosquitto:2.0
+    container_name: battery_mqtt_broker
+    ports:
+      - "1883:1883"   # Пробрасываем MQTT порт наружу
+      - "9001:9001"   # (Опционально) Порт для Websockets, если захочешь подключить веб-панель
+    volumes:
+      # Подкладываем наш файл конфигурации внутрь контейнера
+      - ./mosquitto.conf:/mosquitto/config/mosquitto.conf
+      # Папки для хранения логов и внутренних данных брокера
+      - mosquitto_data:/mosquitto/data
+      - mosquitto_log:/mosquitto/log
+    restart: always
+
+volumes:
+  mosquitto_data:
+  mosquitto_log:
